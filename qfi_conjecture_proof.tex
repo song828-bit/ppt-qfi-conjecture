@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\title{A proof of the sharp Fisher-information bound for PPT states}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{thm:main}
+For every integer \(d\ge2\), let \(\rho\) be a density operator on
+\(\mathbb C^{2d}\otimes\mathbb C^{2d}\) with
+\(\rho^{T_{BB'}}\succeq0\). The local systems are \(AA'\) and \(BB'\),
+with qubit keys \(A,B\) and \(d\)-dimensional shields \(A',B'\).
+For \(H=Z_A+Z_B\), where \(Z=\operatorname{diag}(1,-1)\) and
+identities act on unlabelled subsystems,
+\[
+ F_Q(\rho,H)\le\frac{16\sqrt d}{1+\sqrt d}.
+\]
+\end{theorem}
+
+This proves Conjecture 1 of P\'al, T\'oth, Bene and V\'ertesi,
+where the Hamiltonian is their Eq.~(3) and the attaining states
+are given in the original paper~\cite{pal}. The proof reduces the
+problem to an inequality for nonnegative matrices. The matrix
+inequality is proved analytically for \(d=2\) and \(d\ge64\).
+The remaining dimensions are covered by two finite certificates in
+exact rational arithmetic, described in Section~\ref{sec:finite}.
+
+\section{PPT constraints on the odd blocks}
+
+In the key order \(00,01,10,11\), put
+\(X=\rho_{00,11}\), \(Y=(XX^\dagger)^{1/2}\),
+\(R=\rho_{01,01}\), \(S=\rho_{10,10}\),
+\(R_A=\tr_{B'}R\), and \(S_B=\tr_{A'}S\).
+Let \(r_i,s_j\) be the descending eigenvalues of \(R_A,S_B\).
+We may assume \(X\) is invertible and both marginals positive
+definite. To justify this, mix \(\rho\) with weight \(\epsilon\)
+with the separable state whose keys are in
+\(\lvert+\rangle\langle+\rvert^{\otimes2}\) and whose shields are
+maximally mixed. The mixture is PPT and its two odd marginals are
+positive for \(\epsilon>0\). Its \(X\) is invertible except at
+finitely many \(\epsilon\), since its determinant is a polynomial
+that is nonzero at \(\epsilon=1\). The spectral QFI formula is
+continuous in finite dimension. This follows by continuity of its
+coefficient \((x-y)^2/(x+y)\), with value zero at \(x=y=0\), and
+compactness of the choices of eigenbasis.
+
+Let \(\Gamma=T_{B'}\) denote shield partial transpose. The odd
+principal block of \(\rho^{T_{BB'}}\) is
+\(\left[\begin{smallmatrix}R^\Gamma&X^\Gamma\\
+(X^\Gamma)^\dagger&S^\Gamma\end{smallmatrix}\right]\).
+Consequently \(X^\Gamma=\sqrt{R^\Gamma}\,L\sqrt{S^\Gamma}\)
+for a contraction \(L\), by positive block factorization.
+The reduction criterion gives
+\(S^\Gamma\preceq I\otimes S_B^{\mathsf T}\).
+Here one can derive the criterion directly from complete positivity
+of \(W\mapsto(\tr W)I-W^{\mathsf T}\), whose Kraus operators are
+\(\lvert i\rangle\langle j\rvert-\lvert j\rangle\langle i\rvert\)
+for \(i<j\). Each shield diagonal block is PPT by positivity of the
+corresponding physical and transposed principal blocks.
+Squaring the contraction factorization with this inverse weight
+gives
+\[
+ X^\Gamma(I\otimes S_B^{\mathsf T})^{-1}(X^\Gamma)^\dagger
+ \preceq R^\Gamma.
+\]
+For \(Z=(I\otimes S_B^{-1/2})X\), its partial transpose is
+\(Z^\Gamma=X^\Gamma(I\otimes S_B^{\mathsf T})^{-1/2}\).
+The identity
+\(\tr_{B'}[Z^\Gamma(Z^\Gamma)^\dagger]=\tr_{B'}(ZZ^\dagger)\)
+follows by interchanging the two summed \(B'\) indices.
+Taking the partial trace in the last order inequality gives the
+first of the two constraints
+\begin{equation}\label{eq:rows}
+ \tr_{B'}[(I\otimes S_B^{-1/2})Y^2(I\otimes S_B^{-1/2})]
+ \preceq R_A,\qquad
+ \tr_{A'}[(R_A^{-1/2}\otimes I)Y^2(R_A^{-1/2}\otimes I)]
+ \preceq S_B .
+\end{equation}
+For the second, apply the same argument to Alice's full partial
+transpose, which is positive because it is the full transpose
+of Bob's. In that odd block the \(10,01\) block is \(X^{T_{A'}}\)
+and the weighting operator on the \(01\) diagonal is
+\(R_A^{\mathsf T}\otimes I\).
+In the eigenbases of \(R_A,S_B\), \eqref{eq:rows} says the
+nonnegative matrix with entries
+\((Y^2)_{ij,ij}/(r_i s_j)\) has every row and column sum at most one.
+
+We also need an odd spectral bound. If a positive \(J\) has marginal
+\(L_A=\tr_{B'}J\) and \(J\preceq L_A\otimes I\), its descending
+eigenvalue list is majorized by that of \(L_A\), padded by zeros.
+Indeed \(C=(L_A^{-1/2}\otimes I)\sqrt J\) is a contraction on the
+active support. In an eigenbasis \(\psi_n\) of \(J\) put
+\(p_{in}=\sum_j|\langle i,j|C|\psi_n\rangle|^2\), using an
+eigenbasis of \(L_A\). The column sums are at most one by contraction
+and the row sums are one on that support since
+\(\tr_{B'}CC^\dagger\) is its identity. The eigenvalues of \(J\)
+are \(\sum_i\lambda_i(L_A)p_{in}\). Any sum of \(l\) entries of
+this list is bounded by the sum of the \(l\) largest eigenvalues of
+\(L_A\): the weights on each row are at most one and the total
+weight is at most \(l\). This proves majorization.
+
+For a factorization \(\rho=VV^\dagger\), with key rows \(V_{ab}\),
+write \(O=V_{01}^\dagger V_{01}+V_{10}^\dagger V_{10}\).
+The two summands have the same nonzero eigenvalues as \(R,S\),
+respectively. By the reduction criterion on the PPT blocks,
+\(R\preceq R_A\otimes I\) and \(S\preceq I\otimes S_B\).
+Majorization and the Ky Fan bound for a sum of positive operators
+give
+\begin{equation}\label{eq:odd}
+ \lambda^\downarrow(O)\prec (r_i+s_i)_{i=1}^d ,
+\end{equation}
+where lists are zero-padded.
+
+\section{The Fisher deficit and Hermitian completion}
+
+Let \(h=H/2\), \(p=\tr(\rho h^2)\), \(q=1-p=\tr O\),
+\(f=F_Q(\rho,H)/16\), \(C_0=2\tr Y\), and \(\delta=p-C_0\).
+Set \(T_V=V^\dagger V\), \(\Delta=V^\dagger hV\).
+The spectral formula for QFI gives
+\begin{equation}\label{eq:variance}
+ p-f=\max_{K=K^\dagger}
+       \bigl[2\tr(\Delta K)-\tr(T_V K^2)\bigr].
+\end{equation}
+In an eigenbasis of \(T_V\), the maximum is the sum
+\(\sum_{ij}2|\Delta_{ij}|^2/(\lambda_i+\lambda_j)\)
+over nonzero denominators. The singular value decomposition of \(V\)
+identifies \(\Delta_{ij}=\sqrt{\lambda_i\lambda_j}\,h_{ij}\) in
+the eigenbasis of \(\rho\) on positive modes. Expanding
+\((\lambda_i-\lambda_j)^2\) in the formula for \(F_Q\) gives
+\eqref{eq:variance} with the stated normalization.
+
+Align the \(11\) shield output by the polar unitary of \(X\), so
+the aligned even rows satisfy \(V_+V_-^\dagger=Y\).
+This is a coordinate change commuting with \(h\), used only for
+the analysis of \eqref{eq:variance}. Set
+\(M=(V_++V_-)/\sqrt2\), \(N=(V_+-V_-)/\sqrt2\).
+Then \(MM^\dagger-NN^\dagger=2Y\),
+\(MN^\dagger=NM^\dagger\),
+\(2\tr NN^\dagger=\delta\), and
+\(\Delta=M^\dagger N+N^\dagger M\). The partial linear map
+on the environment subspace \(\mathcal S=\ran M^\dagger\) defined
+by \(M^\dagger z\mapsto N^\dagger z\) is well defined and symmetric
+on its domain. Its norm is less than one because
+\(MM^\dagger-NN^\dagger=2Y\succ0\).
+
+\begin{lemma}\label{lem:completion}
+A partial linear map on a subspace \(\mathcal S\) of a
+finite-dimensional Hilbert space, symmetric on its domain, has a
+Hermitian extension \(K\) with orthogonal reducing subspaces
+\(\mathcal H_i\), each of dimension at most two, on which
+\(K^2=u_i I\). The nonnegative \(u_i\) decrease and are bounded
+by the squared norm of the partial map. The cumulative subspaces
+\(\bigoplus_{i\le l}\mathcal H_i\) contain at least \(l\) independent
+vectors of \(\mathcal S\), for each constructed subspace. Their sum
+contains \(\mathcal S\) and \(K\) is zero on the remaining space.
+\end{lemma}
+
+\begin{proof}
+Write the adjoint of the given map as the block row \([G,J]\), with
+\(G=G^\dagger\). If the map has norm \(c\), write
+\(J=(c^2I-G^2)^{1/2}L\) with \(L\) a contraction, using the
+pseudoinverse. Compress
+\(\left[\begin{smallmatrix}G&(c^2I-G^2)^{1/2}\\
+(c^2I-G^2)^{1/2}&-G\end{smallmatrix}\right]\)
+by \(\operatorname{diag}(I,L)\) and its adjoint. The result
+has the required first row and norm at most \(c\) because the
+middle matrix squares to \(c^2I\). Thus it is a norm-preserving
+Hermitian extension \(K_0\).
+
+Take a unit top right singular vector \(s\) of the partial map.
+Then \(K_0^2s=c^2s\) by saturation of the squared norm bound,
+so \(\mathcal H_1=\operatorname{span}\{s,K_0s\}\) reduces \(K_0\)
+and \(K_0^2=c^2I\) there. Project both the domain and its image
+onto \(\mathcal H_1^\perp\). The induced partial map is well
+defined and symmetric because \(K_0\) reduces these two spaces;
+its norm is at most \(c\). Repeat on the residual domain,
+using the next smaller norm. If the residual map is zero,
+use independent one-dimensional zero blocks on its domain.
+At each pivot \(s\) in the current projected domain, one
+can lift \(s\) to an original domain vector, with its other
+components in the previous subspaces. These lifts are
+independent. The residual domain eventually vanishes since the
+projection loses at least one dimension at each step.
+\end{proof}
+
+Take the extension from Lemma~\ref{lem:completion}, so \(MK=N\).
+If \(P_i\) projects onto \(\mathcal H_i\), define
+\[
+ a_i=\tr(P_iM^\dagger M),\qquad
+ \delta_i=2u_i a_i,\qquad
+ \mu_i=(1-u_i)a_i/2,\qquad \omega_i=\tr(P_iO).
+\]
+Then \(\sum\delta_i=\delta\), \(\sum\mu_i=\tr Y\).
+The signal and cost of \(K P_i\) in \eqref{eq:variance} are
+\(\tr(\Delta K P_i)=\delta_i\) and
+\[
+ T_i=\tr(T_V K^2P_i)=\tfrac12(1+u_i)\delta_i+u_i\omega_i .
+\]
+This follows from \(MK=N\) and
+\(N^\dagger N=K M^\dagger M K\).
+Optimizing the scalar multiplier on each orthogonal block gives
+\(p-f\ge\sum_i\delta_i^2/T_i\), with zero terms at zero cost.
+
+Write \(y_i\) for the increasing eigenvalues of \(Y\) and
+\(W_i=r_{2i-1}+s_{2i-1}+r_{2i}+s_{2i}\), using zeros past \(d\).
+The prefix bounds are
+\begin{equation}\label{eq:prefix}
+ \sum_{i\le l}\omega_i\le\sum_{i\le l}W_i,\qquad
+ \sum_{i\le l}\mu_i\ge\sum_{i\le l}y_i .
+\end{equation}
+The first follows from \eqref{eq:odd}, since the cumulative
+subspace has dimension at most \(2l\). For the second, the operator
+\[
+ Y_{\rm env}=\tfrac12(I-K^2)^{1/2}M^\dagger M(I-K^2)^{1/2}
+\]
+has the same positive spectrum as \(Y=\tfrac12M(I-K^2)M^\dagger\)
+and has block traces \(\mu_i\). Its support is
+\((I-K^2)^{1/2}\mathcal S\). This invertible map preserves
+each cumulative subspace in the lemma. The intersection of
+that subspace with the support therefore has dimension at
+least \(l\); the lower Ky Fan trace bound on the support proves
+\eqref{eq:prefix}. Pad with zeros on the left in both estimates
+if the construction uses fewer than \(d^2\) subspaces.
+
+\section{The matrix inequality}
+
+Let \(k=\sqrt d\), \(\gamma=(\sqrt{k+1}-\sqrt{k})^2\), and put
+\[
+ v_i=\frac{4u_i}{(1+u_i)^2},\qquad
+ \lambda_i=\gamma v_i,\qquad \theta_i=\frac{4u_i}{1+u_i}.
+\]
+The lists \(\lambda_i,\theta_i\) are nonnegative and decreasing.
+For each block,
+\[
+ \delta_i-(k+1)\frac{\delta_i^2}{T_i}
+ \le \lambda_i\omega_i-\theta_i\mu_i.
+\]
+In fact, for \(0<u_i<1\), apply AM--GM to
+\((k+1)\delta_i^2/T_i+(\lambda_i/u_i)T_i\), substitute \(T_i\)
+and \(\delta_i(1-u_i)/(4u_i)=\mu_i\), and use
+\(2\sqrt{(k+1)\gamma}=1+\gamma\).
+Explicitly with \(a_*=(1+u_i)/2\), the coefficient of \(\delta_i\)
+after subtracting \((\lambda_i/u_i)a_*\delta_i\) and \(\delta_i\)
+is \((1+\gamma)/a_*-\gamma/a_*-1=1/a_*-1\).
+Its product with \(\delta_i\) equals \(\theta_i\mu_i\).
+At \(u_i=0\) all signal and coefficients are zero. The zero-cost
+terms obey the inequality by their limiting values. The extension
+has norm less than one, so \(u_i<1\) throughout.
+By \eqref{eq:prefix} and summation by parts,
+\begin{equation}\label{eq:priced}
+ \delta-(k+1)(p-f)\le\sum_i(\lambda_i W_i-\theta_i y_i).
+\end{equation}
+
+In the eigenbasis of \(Y\), let \(J\) have entries
+\(1-\theta_i/2\) on the \(y_i\) eigenvectors.
+In the product marginal basis, put
+\[
+ Q_{ij}=(J^2)_{ij,ij},\qquad
+ U_{ij}=\sqrt{(Y^2)_{ij,ij}/(r_i s_j)},\qquad
+ Z_{ij}=U_{ij}\sqrt{Q_{ij}}.
+\]
+The matrix \(U\) is nonnegative and has every row and column
+Euclidean norm at most one by \eqref{eq:rows}.
+The entries \(Q_{ij}\) belong to \([0,1]\) and sum to \(d^2-T\)
+where \(T=\sum_i v_i\), since \((1-\theta_i/2)^2=1-v_i\).
+By entrywise Cauchy--Schwarz on \(\tr(JY)\),
+\[
+ C_0-\sum_i\theta_i y_i=2\tr(JY)
+ \le 2(\sqrt r)^{\mathsf T} Z\sqrt s.
+\]
+Let \(D\) be diagonal with entries
+\(\gamma v_1,\gamma v_1,\gamma v_2,\gamma v_2,\ldots\)
+truncated to length \(d\). The odd term in \eqref{eq:priced}
+is \((\sqrt r)^{\mathsf T}D\sqrt r+(\sqrt s)^{\mathsf T}D\sqrt s\),
+and the squared norm of \((\sqrt r,\sqrt s)\) is \(q\).
+We will prove the following purely matrix inequality on the
+relaxed domain of \(U,Q\) specified above:
+\begin{equation}\label{eq:reduced-norm}
+ \lambda_{\max}\begin{pmatrix}D&Z\\ Z^{\mathsf T}&D\end{pmatrix}
+ \le k .
+\end{equation}
+It implies \(C_0+\delta-(k+1)(p-f)\le kq\)
+by \eqref{eq:priced}, or \(f\le k/(1+k)\).
+
+For \eqref{eq:reduced-norm} it is enough to take
+\(T\le\lceil d/2\rceil\), with \(v_i=1\) for
+\(i\le\lfloor T\rfloor\), at most one fractional entry, and zeros
+thereafter. Indeed, truncating \(v\) after \(\lceil d/2\rceil\)
+leaves \(D\) fixed, and permits increasing entries of \(Q\)
+until the enlarged budget is met. This cannot decrease the
+largest eigenvalue of the nonnegative block matrix.
+For fixed \(T\), use a nonnegative Rayleigh vector \((x,y)\).
+Independent row and column permutations of \(U,Q\) allow
+both \(x,y\) to be sorted in decreasing order, preserving the
+cross term and increasing the diagonal term. The coefficient
+of \(v_i\) in that term is then decreasing. Filling the
+coefficients in order gives the specified profile. The case
+\(T=0\) follows directly from \(\|U\|_{\rm F}\le\sqrt d\),
+where \(\|\cdot\|_{\rm F}\) is the Hilbert--Schmidt norm.
+
+\paragraph{A proof in \(d=2\).}
+Here \(D=\gamma T I\), \(0\le T\le1\). For unit nonnegative
+\(x,y\), put \(a_i=x_i^2,b_j=y_j^2\).
+Cauchy--Schwarz with weights \((a_i+b_j)/2\), whose weighted
+sum against \(U_{ij}^2\) is at most one, gives
+\[
+ (x^{\mathsf T}Zy)^2\le\sum_{ij}Q_{ij}\frac{2a_i b_j}{a_i+b_j}.
+\]
+Use a zero value at a zero numerator. The sum of all four
+harmonic weights is at most \(2\) by the arithmetic mean.
+The three largest sum to at most \(25/16\): for the two largest
+marginal entries \(u,v\ge1/2\), their sum is
+the sum at \((u,v),(1-u,v),(u,1-v)\) of the harmonic mean.
+It is jointly concave and symmetric in \(u,v\), so averaging
+with its transpose reduces the maximization to \(u=v=w\).
+At that point the sum is \(5w-4w^2\le25/16\).
+Joint concavity follows from
+\(2xy/(x+y)=\min_z 2[xz^2+y(1-z)^2]\), with its continuous
+zero convention. Thus the right side is at most \(2-7T/16\),
+by removing weight \(T\) from its smallest cell.
+Since \(2k\gamma\le 7/16\) at \(k=\sqrt2\)
+(use \(1/\gamma\ge 4k+9/5\)), this is at most \((k-\gamma T)^2\).
+Taking the norm proves \eqref{eq:reduced-norm} in \(d=2\).
+
+\paragraph{A region where the matrix inequality is sharp.}
+Equation \eqref{eq:reduced-norm} holds in every dimension if
+\(T=\sum_i v_i\le1/(8k)\). For \(T=0\) this is the
+Hilbert--Schmidt bound \(\|U\|_\infty\le\sqrt d\).
+Otherwise suppose the block matrix has largest eigenvalue
+\(\nu\ge k\), and choose a nonnegative eigenvector \((x,y)\)
+with \(\|x\|^2+\|y\|^2=1\). Let \(\beta=\gamma T\) so that
+\(0\preceq D\preceq\beta I\), and \(\tr D\le2\gamma T\).
+The two eigenvector equations give
+\[
+ \nu(\|x\|^2-\|y\|^2)=x^{\mathsf T}Dx-y^{\mathsf T}Dy.
+\]
+Both masses are positive since \(k>\beta\). Their ratios in
+both directions are at most \(k/(k-\beta)\).
+Since every row and column of \(Z\) has norm at most one,
+\((\nu-D_{ii})x_i\le\|y\|\), with the analogous bound for
+\(y_i\). Put \(\varepsilon=\beta/k\).
+The entries of the probability lists
+\(a_i=x_i^2/\|x\|^2,b_j=y_j^2/\|y\|^2\) are at most
+\(1/[d(1-\varepsilon)^3]\). For
+\(\varepsilon\le1/16\) one has
+\((1-\varepsilon)^{-3}\le1+4\varepsilon\).
+Thus every entry of both lists is at least
+\((1-T)/d\), using \(4d\varepsilon\le T\).
+
+The separate entrywise bounds for \(x_i,y_i\) also show
+\[
+ x^{\mathsf T}Dx+y^{\mathsf T}Dy\le
+ \frac{2\gamma T}{d(1-\varepsilon)^2}.
+\]
+By Hilbert--Schmidt Cauchy--Schwarz and
+\(\sum_{ij}U_{ij}^2\le d\), the other term satisfies
+\[
+ 2x^{\mathsf T}Zy\le k
+ \sqrt{\sum_{ij}Q_{ij}a_i b_j}
+ \le k\left(1-\frac{T(1-T)^2}{2d^2}\right).
+\]
+The two estimates give \(\nu\le k\) provided
+\(4k\gamma(1-\varepsilon)^{-2}\le(1-T)^2\).
+Indeed \(\sqrt{k(k+1)}\ge k+2/5\) implies
+\(4k\gamma\le4k/(4k+9/5)\le1-9/(29k)\).
+Also \((1-\varepsilon)^{-2}\le1+3\varepsilon\) for
+\(\varepsilon\le1/16\), and \(3\varepsilon\le3T/8\).
+Thus the desired comparison follows from
+\((19/8)T\le9/(29k)\), which holds when \(T\le1/(8k)\).
+The elementary inverse-power inequalities follow by
+multiplying through by the respective positive denominators.
+
+\section[Analytical proof for dimensions 64 and above]{Proof of the conjectured inequality for \(d\ge64\)}
+
+For \(d\ge64\), the sufficient matrix inequality
+\eqref{eq:reduced-norm} holds for the entire relaxed domain.
+Thus the conjectured Fisher bound holds for every PPT state
+in these dimensions. This uses the full row and column
+constraints on \(U\).
+
+\paragraph{Bounds from a candidate Perron vector.}
+As in the reduction, take \(0<T\le\lceil d/2\rceil\), put
+\(r=T/d\), and note \(r\le65/128\).
+Suppose the largest eigenvalue of the block matrix in
+\eqref{eq:reduced-norm} is \(\nu\ge k\), with a nonnegative
+eigenvector \((x,y)\) of squared norm one. Define
+\[
+ a=\|x\|^2,\quad b=\|y\|^2,\quad \rho_0=b/a,\qquad
+ A_i=\frac{d x_i^2}{a},\quad B_j=\frac{d y_j^2}{b},\quad
+ t_i=A_i-1,\quad u_j=B_j-1 .
+\]
+Both masses are positive because \(D\prec kI\). The lists
+\(t,u\) each sum to zero. In this proof set
+\[
+ e_i=D_{ii}/k,\quad
+ M=\max_i(1-e_i)^{-2},\quad
+ E=\sum_i[(1-e_i)^{-2}-1],\quad
+ A_D=\sum_i\frac{D_{ii}}{(k-D_{ii})^2}.
+\]
+Since \(0\le D_{ii}\le\gamma<1/(4k)\) and
+\(\tr D\le2\gamma T\), the elementary inequality
+\((1-e)^{-2}-1\le 2e+4e^2\) for \(0\le e\le1/8\) gives
+\[
+ M\le 1+\frac{2+1/d}{4d}\le1+\frac{129}{256d},\qquad
+ E\le(1+1/(2d))r,\qquad
+ \frac{A_D}{k}\le\frac{(1+1/d)T}{2d^2}.
+\]
+The inverse-power inequality follows from
+\((1-e)^{-2}-1-2e=e^2(3-2e)/(1-e)^2\le4e^2\).
+
+The two Perron equations and the row and column norm bounds
+give \((k-D_{ii})x_i\le\sqrt b\) and the analogous
+column bound. Put \(d_x=x^{\mathsf T}Dx\) and
+\(d_y=y^{\mathsf T}Dy\). Then \(d_x\le b A_D\),
+\(d_y\le a A_D\), and \(\nu(a-b)=d_x-d_y\).
+Thus \(|a-b|\le (A_D/k)\max(a,b)\). In particular both
+\(|\rho_0-1|\) and \(|\rho_0^{-1}-1|\) are at most
+\[
+ \frac{A_D/k}{1-A_D/k}
+ \le \frac{(1+2/d)T}{2d^2}\le \frac{r}{d}.
+\]
+The middle inequality uses \(A_D/k\le1/(d+2)\).
+It follows that \(\min(a,b)\ge 1/(2+1/d)\).
+From \(A_i\le\rho_0(1-e_i)^{-2}\) and
+\(B_j\le\rho_0^{-1}(1-e_j)^{-2}\), the sums of positive
+parts \(P_t=\sum_i(t_i)_+\), \(P_u=\sum_j(u_j)_+\) are at most
+\[
+ (1+1/d)E+\frac{1+2/d}{2}r\le\frac{31}{20}r .
+\]
+For the last estimate, the coefficient of \(r\) is at most
+\(12609/8192<31/20\), evaluating the decreasing bound at \(d=64\).
+
+In fact the Perron masses are closer. Write \(\bar D=\tr D/d\).
+The difference of the Perron equations becomes
+\[
+ (\nu-\bar D)(a-b)
+ =\frac{a\sum_i D_{ii}t_i-b\sum_j D_{jj}u_j}{d}.
+\]
+Since \(t,u\) sum to zero and \(D_{ii}\in[0,\gamma]\),
+the magnitude of each weighted sum is at most
+\(\gamma P_t\) or \(\gamma P_u\). Dividing by the mass
+\(\min(a,b)\) yields the refined bounds
+\[
+ |\rho_0-1|,\ |\rho_0^{-1}-1|\le\frac{r}{d^2}.
+\]
+Here \(\gamma/(k-\bar D)\le1/(4d-1)\), and
+\(31(2d+1)\le20(4d-1)\) for the indicated dimensions.
+Consequently both \(P_t,P_u\) are at most \((1+2/d)r\), using
+\((1+r/d^2)E+r/d\le(1+2/d)r\).
+The one whose Perron mass ratio is at most one is at most \(E\).
+
+\paragraph{The row and column constraints separate the small entries.}
+Set \(H_{ij}=1-Q_{ij}\), so that \(\sum_{ij}H_{ij}=T\).
+The weighted row Cauchy--Schwarz inequality applied to the Perron
+equation uses \(\sum_j U_{ij}^2\le1\) and gives
+\[
+ A_i\le G_i\left(1-\frac{1}{d}\sum_j H_{ij} B_j\right),
+ \qquad G_i=\rho_0(1-e_i)^{-2}.
+\]
+The column inequality similarly gives
+\(B_j\le J_j(1-d^{-1}\sum_i H_{ij} A_i)\) with
+\(J_j=\rho_0^{-1}(1-e_j)^{-2}\).
+Both \(G_i,J_j\) are at least \(1-r/d^2\), and
+\(A_i,B_j\) are at least \(1-(1+2/d)r\). Their pairwise
+products are at least \(19/40\), since the product of these
+lower bounds is at least
+\(1022759073/2147483648>19/40\) at \(d=64\), \(r=65/128\).
+
+For any fixed \(i,j\), sum the row inequalities over
+all rows except \(i\) and the column inequalities over all
+columns except \(j\). Every \(H_{\ell m}\) except \(H_{ij}\)
+appears in at least one retained sum. Since
+\(t_i+u_j=2(d-1)-\sum_{\ell\ne i}A_\ell-\sum_{m\ne j}B_m\),
+this implies
+\[
+ t_i+u_j
+ \ge -(d-1)\sigma-(2+\sigma)E+\frac{19}{40d}(T-H_{ij}),
+ \qquad
+ \sigma=\rho_0+\rho_0^{-1}-2\le (r/d^2)^2 .
+\]
+The subtracted \(E\) terms use the full sum \(E\) for each
+list of omitted-coordinate bounds.
+Since \((d-1+E)\sigma\le r/d\), 
+\[
+ 1+t_i+u_j \ge 1-(2-19/40+2/d)r-\frac{19}{40d}
+ \ge\frac{4143}{20480}>\frac15 .
+\]
+
+\paragraph{The final two-sided norm estimate.}
+Define \(S=(x/\sqrt a)^{\mathsf T}Z(y/\sqrt b)\).
+Use the positive scalar weights \((1+t_i+u_j)/d\) in
+Hilbert--Schmidt Cauchy--Schwarz. The sum of those weights
+against \(U_{ij}^2\) is at most one: they can be written
+as \(\alpha_i+\beta_j\) with \(\alpha_i,\beta_j\ge0\) and
+\(\sum\alpha_i+\sum\beta_j=1\). For instance, use
+\(\alpha_i=(t_i-\min t)/d\),
+\(\beta_j=(1+\min t+u_j)/d\).
+Thus
+\[
+ S^2\le\frac1d\sum_{ij}
+ Q_{ij}\frac{(1+t_i)(1+u_j)}{1+t_i+u_j}
+ =d-r+\frac1d\sum_{ij}Q_{ij}\frac{t_i u_j}{1+t_i+u_j}.
+\]
+The two same-sign regions contribute at most \(P_tP_u\)
+for positive signs and \(5P_tP_u\) for negative signs.
+Opposite signs contribute nonpositively. One of \(P_t,P_u\)
+is at most \(E\), as shown above. Therefore
+\[
+ S^2\le d-r+\frac{16r}{5d}.
+\]
+The last coefficient bounds
+\(6(1+1/(2d))(1+2/d)r\), whose maximum under the
+indicated bounds is \(830115/262144<16/5\).
+
+On the other hand, \(\nu=d_x+d_y+2\sqrt{ab}\,S\)
+with \(2\sqrt{ab}\le1\), hence \(S\ge k-A_D\).
+The right side is positive and yields
+\(S^2\ge d-4k\gamma M r\). The lower bound
+\(\sqrt{k(k+1)}\ge k+1/2-1/(8k)\), obtained by squaring,
+then gives
+\[
+ d(1-4k\gamma M)
+ \ge \frac{2k^2-k/4}{4k+2}-\frac{129}{256}
+ \ge \frac{13935}{4352}>\frac{16}{5}.
+\]
+In the middle inequality \((2k-1/4)/(4+2/k)\) is increasing
+for \(k\ge8\).
+The upper and lower bounds on \(S^2\) contradict each
+other when \(T>0\). For \(T=0\) one has \(D=0\) and
+\(\|Z\|_\infty\le \|U\|_{\rm F}\le k\).
+This proves \eqref{eq:reduced-norm} and the Fisher bound
+for \(d\ge64\).
+
+\section[Exact certificates for dimensions 3 through 63]{Exact certificates for \(3\le d\le 63\)}\label{sec:finite}
+
+The proof of the small-total region covers
+\(0\le T\le 1/(8k)\). Both certificates below start at
+\(1/(8k_+)\le1/(8k)\), where \(k_+\) is a rational upper bound
+on \(k\). The initial boxes end at the consecutive integer
+breakpoints of the filled profile. Every subsequent split bisects
+a closed interval, so the leaves cover the original domain.
+All interval endpoints, matrix prices, and comparisons use
+Python's exact rational arithmetic. For a rational \(z\ge0\), the
+square-root enclosures are obtained by computing
+\(\lfloor\sqrt{\lfloor 10^{36} z\rfloor}\rfloor/10^{18}\)
+and adding \(10^{-18}\) for the upper endpoint.
+Denote the resulting bounds on \(k\) by \(k_-,k_+\).
+Using a lower square-root bound in the denominator
+\(2k+1+2\sqrt{k(k+1)}\) gives a rational upper bound \(\gamma_+\)
+on \(\gamma\).
+
+\subsection[Dimensions 4 through 63]{\(4\le d\le63\)}
+
+Consider a box \(T\in[l,h]\) and the filled profile. As in the
+large-\(d\) argument, suppose \(\nu>k\), and define
+\(a,b,\rho_0,A,B,t,u,d_x,d_y\) from a normalized
+nonnegative Perron vector. Use the following enclosures on the
+whole box:
+\[
+ \begin{array}{ll}
+ m_D\ge\max_i D_{ii},& L_D\ge\max_i D_{ii}-\min_i D_{ii},\\
+ J_D\ge\tr D,& M\ge\max_i(1-D_{ii}/k)^{-2},\\
+ E\ge\sum_i[(1-D_{ii}/k)^{-2}-1].&
+ \end{array}
+\]
+All are evaluated using diagonal upper bounds at \(h\),
+the smallest-entry lower profile at \(l\) for \(L_D\), and
+\(k_-,\gamma_+\) for the rational bounds. The difference of
+Perron masses first gives
+\[
+ c_0=\frac{M J_D}{d k_- - M J_D}
+ \ \ge\ \max(|\rho_0-1|,|\rho_0^{-1}-1|).
+\]
+Indeed \(d_x\le b M J_D/d\), \(d_y\le a M J_D/d\);
+hence \(|a-b|\le (M J_D/(d k_-))\max(a,b)\).
+The two sums of positive deviations are bounded initially by
+\(P_0=d c_0+(1+c_0)E\).
+Then the centered Perron difference
+\[
+ (\nu-\tr(D)/d)(a-b)
+ =\frac{a\sum_iD_{ii}t_i-b\sum_jD_{jj}u_j}{d}
+\]
+uses \(|\sum D_{ii}t_i|\le L_D P_0\), since \(t\) sums to
+zero. Together with \(\min(a,b)\ge1/(2+c_0)\), this improves
+the ratio bound to
+\[
+ c_1=\frac{L_D P_0(2+c_0)}{d k_- - J_D}.
+\]
+Now both sums of positive deviations are at most
+\(W=d c_1+(1+c_1)E\), and one is at most \(E\), because its
+mass ratio is at most one. Every positive deviation is at most
+\(\epsilon=(1+c_1)M-1\).
+
+The row and column bounds with the \(i\)th row and \(j\)th
+column omitted, as used above, imply
+\[
+ 1+t_i+u_j\ge B_0+\frac{\zeta}{d}(T-1+Q_{ij}),
+ \qquad B_0=1-(d-1)c_1^2-(2+c_1^2)E,\quad
+ \zeta=(1-W)/(1+c_1).
+\]
+When \(B_0+\zeta(l-1)/d>0\), the function
+\(q\mapsto q/(B_0+\zeta(l-1+q)/d)\) increases on \([0,1]\).
+It follows that \(Q_{ij}/(1+t_i+u_j)\le1/L\), where
+\(L=B_0+\zeta l/d\).
+In the other branch, use \(L=B_0+\zeta\max(0,l-1)/d\):
+the pair denominator itself is at least \(L\), since the total
+hole weight away from that cell is at least \(\max(0,l-1)\).
+The certificate requires \(1-W>0\) and \(L>0\).
+The same affine prices as before are therefore feasible.
+
+The positive-positive contribution to
+\(\sum Q_{ij} t_i u_j/(1+t_i+u_j)\) is at most \(P_tP_u\).
+The negative-negative contribution is at most \(P_tP_u/L\).
+In the mixed-sign region, the sum of the absolute products
+under \(Q\) is at least \(2P_tP_u-\epsilon h W\), since the
+total removed weight is at most \(h\) and every removed
+mixed product has magnitude at most \(\epsilon W\).
+The mixed denominator is at most \(1+\epsilon\).
+Combining all signs therefore gives the rational error bound
+\[
+ \mathcal E=
+ \left[\frac1L-\frac{1-\epsilon}{1+\epsilon}\right]_+ E W
+       +\frac{\epsilon h W}{1+\epsilon},
+ \qquad S^2\le d-\frac{l}{d}+\frac{\mathcal E}{d}.
+\]
+The diagonal reward \(d_x+d_y\) is at most
+\[
+ R_D=\frac1d\min(M J_D,\ J_D+ L_D W).
+\]
+The first estimate is the coordinate-wise Perron bound.
+For the second, expand the two diagonal forms into their
+uniform contribution and the two zero-sum deviations, each
+bounded in magnitude above by \(L_D W\).
+Thus \(S>k-R_D\) if \(\nu>k\), and every leaf checks
+\[
+ R_D<k_-,\qquad l\ge\mathcal E+d(2k_+ R_D-R_D^2).
+\]
+These imply \(S^2\le (k-R_D)^2\), the required contradiction.
+The subdivision and comparisons are in
+\path{verify_qfi_reduced_norm.py}.
+Its square-root primitive is in
+\path{verify_qfi_spectral_bound.py}.
+
+\subsection[Dimension 3]{\(d=3\)}
+
+For each fixed \(T\), a maximum over the compact relaxed matrix
+domain exists. A maximizing nonnegative Perron vector can be
+chosen with both lists \(x,y\) sorted in the order of \(D\).
+Indeed, independent row and column permutations preserve
+feasibility and the cross term, while arranging each list in
+decreasing order improves the diagonal term. Equal diagonals
+permit free permutations. Thus if \eqref{eq:reduced-norm} fails,
+there is such a sorted maximizing vector.
+
+Let \(a_i=x_i^2/\|x\|^2\), \(b_j=y_j^2/\|y\|^2\) in this
+subsection. The previous ratio bound \(c_1\) and the coordinate
+Perron estimates bound both normalized lists entrywise by
+\((1+c_1)(1-D_{ii}^{+}/k_-)^{-2}/3\), where \(D_{ii}^{+}\)
+is the diagonal upper bound on the current interval of \(T\).
+Thus in each pair of coordinate boxes, the lists lie in two
+polygons in the first two coordinates of the sorted probability
+simplex. The third coordinate is one minus their sum. The
+verifier clips the rectangles by the sorting, nonnegativity,
+and cap inequalities, using exact rational line intersections.
+
+For fixed nonnegative prices \(\alpha_i,\beta_j\) with
+total one and positive pairwise sums, the squared cross score
+is at most
+\[
+ S^2\le\max_{Q}\sum_{ij}\frac{a_i b_j Q_{ij}}{\alpha_i+\beta_j}.
+\]
+This is weighted Cauchy--Schwarz as above. The verifier chooses
+the prices from the centers of the two polygons. It suffices
+that the pairwise sums are positive; a constant can be
+transferred between the price lists to make both nonnegative.
+Its choice of prices only has to yield a valid inequality on
+that leaf.
+
+For fixed \(T\), subtract
+\((k_--\gamma_+\langle v_T,a\rangle)
+ (k_--\gamma_+\langle v_T,b\rangle)\)
+from the last maximum, where \(v_T\) is the filled profile
+repeated in the \(d\) diagonal positions.
+The difference is separately convex in \(a,b\), as a
+maximum of separately affine expressions. Its maximum over
+both polygons is therefore attained at a pair of vertices.
+For each tested pair, sort the nine rational coefficients
+\(a_i b_j/(\alpha_i+\beta_j)\). Since \(T\) is within one unit
+interval, the maximum deletes the smallest \(\lfloor T\rfloor\)
+coefficients and the correct fraction of the next coefficient.
+It is affine in \(T\) on the entire interval. The product
+subtracted from it is quadratic, so it suffices to check both
+endpoints and the interior critical point when present.
+
+If the comparison succeeds, it proves
+\(S^2\le(k-\langle D,a\rangle)(k-\langle D,b\rangle)\);
+the replacement by \(k_-,\gamma_+\) only decreases the
+positive factors. By AM--GM this implies that the block
+Rayleigh quotient on \((x,y)\) is at most \(k\).
+The verifier \texttt{verify\_qfi\_reduced\_norm\_d3.py}
+certifies the whole domain in 41 leaves with maximum depth seven.
+
+\subsection*{Reproduction}
+
+Keep the three Python files together and run
+\begin{verbatim}
+python -B verify_qfi_reduced_norm.py
+python -B verify_qfi_reduced_norm_d3.py
+\end{verbatim}
+The two programs use only the Python standard library. Their
+successful termination verifies every leaf and covers all remaining
+dimensions, completing the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{1}
+\bibitem{pal}
+K.~F. P\'al, G.~T\'oth, E.~Bene, and T.~V\'ertesi,
+\emph{Bound entangled singlet-like states for quantum metrology},
+Physical Review Research \textbf{3}, 023101 (2021).
+\href{https://doi.org/10.1103/PhysRevResearch.3.023101}
+ {doi:10.1103/PhysRevResearch.3.023101}.
+\end{thebibliography}
+\end{document}
+
